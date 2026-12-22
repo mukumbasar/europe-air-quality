@@ -10,6 +10,28 @@ from dashboard.helpers import format_pollutant_name
 @st.dialog(title="Details", width="large")
 def render_city_modal(city: str, pollutant: str):
     """Renders a modal popup containing historical and forecast charts for a selected city."""
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stDialog"] {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        div[data-testid="stDialog"] > div {
+            margin: auto !important;
+        }
+        div[role="dialog"] {
+            margin: auto !important;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
     st.header(f"{city}")
     # Format the pollutant name using the helper function
     formatted_pollutant = format_pollutant_name(pollutant)
